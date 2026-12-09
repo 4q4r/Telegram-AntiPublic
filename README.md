@@ -41,7 +41,7 @@ Send pairs as chat text or as a `.txt` upload. The bot validates each line, drop
 | 📤 | Returns the pairs added by this message as `unique_lines.txt` | `message.answer_document` |
 | 🧮 | Reports how many lines were processed and how many were new | reply caption |
 | 🔌 | Long polling only — no webhook, no inbound port | `executor.start_polling(dp, skip_updates=True)` |
-| 🚫 | Never authenticates anywhere: a pair is checked for shape, not validity | `main.py` contacts nothing but the Bot API |
+| 🚫 | Never authenticates a pair: only its shape is checked | regex only — no login attempt anywhere |
 
 ---
 
@@ -160,7 +160,7 @@ The reply never contains the whole table — only the pairs that were new in tha
 
 > **Authorized use only.** The bot ingests credential pairs, stores them in plaintext, and echoes the new ones back to the sender. Run it only on accounts and data you own or are explicitly permitted to test. Processing third-party accounts or leaked lists you have no permission to handle is outside the supported use of this repository and may be illegal where you live.
 
-- **No authentication of any kind.** A pair is never tested against a mail provider, VPN, or any other service; only its shape is checked. The tool cannot tell you whether a password works, and `main.py` contacts nothing except the Telegram Bot API.
+- **No authentication of any kind.** A pair is never tested against a mail provider, VPN, or any other service; only its shape is checked. The tool cannot tell you whether a password works, and nothing in `main.py` calls a third-party API.
 - **No access control.** There is no user-ID check, no allowlist, and no rate limit. Anyone who can message the deployed bot can submit pairs and receive the newly inserted ones. Reachability has to be restricted at the deployment level; the code does not do it.
 - **Plaintext at rest.** The `data` table stores `email` and `password` as plain `TEXT` columns — no hashing, no encryption, no file permissions beyond the operating system's defaults.
 - **The tree is not runnable as published.** The imported `keepalive` module is absent from the repository, and `requirements.txt` does not pin aiogram to 2.x.
